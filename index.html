@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的成长记录</title>
+    <!-- 内部样式表 -->
+    <style>
+        /* 全局重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 页面背景 */
+        body {
+            background: url(https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80) no-repeat center fixed;
+            background-size: cover;
+            font-family: "Microsoft Yahei", sans-serif;
+            color: #333;
+            padding-bottom: 50px;
+        }
+
+        /* 桃花动画容器 */
+        #peachBlossom {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* 顶部banner */
+        .banner {
+            width: 100%;
+            overflow: hidden;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .banner-img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* 内容容器 */
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 各个内容区块通用样式 */
+        .section {
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 标题样式 */
+        h1 {
+            font-size: 28px;
+            color: #e67e22;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e67e22;
+            padding-bottom: 8px;
+        }
+
+        h2 {
+            font-size: 24px;
+            color: #3498db;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            font-size: 22px;
+            color: #27ae60;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #27ae60;
+            padding-bottom: 8px;
+        }
+
+        h4 {
+            font-size: 20px;
+            color: #9b59b6;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #9b59b6;
+            padding-bottom: 8px;
+        }
+
+        /* 文本和列表样式 */
+        p {
+            line-height: 1.8;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        li {
+            line-height: 1.8;
+            font-size: 16px;
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        li::before {
+            content: "✓";
+            color: #27ae60;
+            position: absolute;
+            left: 0;
+        }
+
+        /* 留言板块样式 */
+        .message-section {
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 10px;
+            padding: 25px;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+
+        .message-form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .form-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-item label {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .form-item input[type="text"],
+        .form-item input[type="password"],
+        .form-item select,
+        .form-item textarea {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+
+        .form-item input[type="radio"],
+        .form-item input[type="checkbox"] {
+            margin-right: 8px;
+        }
+
+        .form-item .radio-group,
+        .form-item .checkbox-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .submit-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #2980b9;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .section {
+                padding: 20px;
+            }
+
+            .message-section {
+                padding: 20px;
+                margin: 0 15px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+
+            h3 {
+                font-size: 20px;
+            }
+
+            h4 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 桃花动画容器 -->
+    <div id="peachBlossom"></div>
+
+    <!-- 顶部banner图 -->
+    <div class="banner">
+        <img src="https://picsum.photos/id/185/1200/300" alt="博客banner" class="banner-img">
+    </div>
+
+    <!-- 主要内容容器 -->
+    <div class="content-container">
+        <!-- 书单区域 -->
+        <div class="section a">
+            <h2>书单</h2>
+            <p>《月亮与六便士》<br>《红楼梦》<br>《西游记》</p>
+        </div>
+
+        <!-- 个人简介区域 -->
+        <div class="section b">
+            <h3>个人简介</h3>
+            <p>我是大数据二班钱春艳，学号23170402008，是一个热爱生活和自然的人，现在是一名大三的学生，每天在学校的生活就是上课，吃饭和玩手机，偶尔做做作业，有时候还会出去玩一下。</p>
+        </div>
+
+        <!-- 兴趣爱好区域 -->
+        <div class="section c">
+            <h4>兴趣爱好</h4>
+            <ul>
+                <li>阅读</li>
+                <li>听音乐</li>
+                <li>看电视剧</li>
+                <li>玩游戏</li>
+            </ul>
+        </div>
+
+        <!-- 未来计划区域 -->
+        <div class="section d">
+            <h1>未来计划</h1>
+            <ul>
+                <li>和朋友出去旅游</li>
+                <li>找一个工作</li>
+                <li>赚钱躺平</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 留言板块 -->
+    <section id="message" class="message-section">
+        <h2>给我留言</h2>
+        <form class="message-form" id="messageForm">
+            <div class="form-item">
+                <label>你的姓名：</label>
+                <input type="text" name="username" required>
+            </div>
+            <div class="form-item">
+                <label>你的密码：</label>
+                <input type="password" name="password" required>
+            </div>
+            <div class="form-item">
+                <label>你的性别：</label>
+                <div class="radio-group">
+                    <input type="radio" name="gender" value="男" id="male">
+                    <label for="male">男</label>
+                    <input type="radio" name="gender" value="女" id="female">
+                    <label for="female">女</label>
+                </div>
+            </div>
+            <div class="form-item">
+                <label>你的年龄：</label>
+                <select name="age" required>
+                    <option value="">请选择年龄区间</option>
+                    <option value="18以下">18岁以下</option>
+                    <option value="18-25">18-25岁</option>
+                    <option value="26-30">26-30岁</option>
+                    <option value="30以上">30岁以上</option>
+                </select>
+            </div>
+            <div class="form-item">
+                <label>你的爱好：</label>
+                <div class="checkbox-group">
+                    <input type="checkbox" name="hobby" value="唱歌" id="sing">
+                    <label for="sing">唱歌</label>
+                    <input type="checkbox" name="hobby" value="旅游" id="travel">
+                    <label for="travel">旅游</label>
+                    <input type="checkbox" name="hobby" value="上网" id="internet">
+                    <label for="internet">上网</label>
+                    <input type="checkbox" name="hobby" value="交友" id="makefriend">
+                    <label for="makefriend">交友</label>
+                </div>
+            </div>
+            <div class="form-item">
+                <label>给我留言：</label>
+                <textarea name="message" rows="5" required placeholder="请输入你的留言..."></textarea>
+            </div>
+            <button type="submit" class="submit-btn">提交</button>
+        </form>
+    </section>
+
+    <!-- 引入JS脚本 -->
+    <script src="rain.js"></script>
+</body>
+</html>
